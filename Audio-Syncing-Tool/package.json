@@ -1,0 +1,12 @@
+{
+  "name": "audio-syncing-tool",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["frontend", "server"],
+  "scripts": {
+    "build": "npm run build -w frontend && npm run copy-dist && echo Build complete",
+    "copy-dist": "node -e \"const fs=require('fs');const p=require('path');const src=p.join(__dirname,'frontend','dist');const dst=p.join(__dirname,'server','dist');fs.rmSync(dst,{recursive:true,force:true});fs.cpSync(src,dst,{recursive:true});\"",
+    "start": "npm run start -w server",
+    "dev": "npm run dev -w frontend"
+  }
+}
